@@ -1,0 +1,22 @@
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || import.meta.env.SUPABASE_URL || '';
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || import.meta.env.SUPABASE_ANON_KEY || '';
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+export type BookingInsert = {
+  full_name: string;
+  phone: string;
+  preferred_date: string;
+  preferred_time: string;
+  service: string;
+  message?: string | null;
+};
+
+export type ContactInsert = {
+  name: string;
+  email?: string | null;
+  phone?: string | null;
+  message: string;
+};
